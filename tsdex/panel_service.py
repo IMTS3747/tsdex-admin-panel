@@ -49,8 +49,8 @@ PANEL_REDIRECT_URI = os.getenv(
 PANEL_SESSION_SECRET = os.getenv("PANEL_SESSION_SECRET", "")
 PANEL_COOKIE_SECURE = os.getenv("PANEL_COOKIE_SECURE", "true").strip().lower() in {"1", "true", "yes", "on"}
 PANEL_SESSION_SECONDS = 12 * 60 * 60
-PANEL_BACKEND_URL = os.getenv("PANEL_BACKEND_URL", "").rstrip("/")
-PANEL_BACKEND_SHARED_SECRET = os.getenv("PANEL_BACKEND_SHARED_SECRET", "")
+PANEL_BACKEND_URL = os.getenv("PANEL_BACKEND_URL", "").strip().rstrip("/")
+PANEL_BACKEND_SHARED_SECRET = os.getenv("PANEL_BACKEND_SHARED_SECRET", "").strip()
 PANEL_DATABASE_URL = os.getenv("PANEL_DATABASE_URL", "").strip()
 PANEL_MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 PANEL_CHANGE_TTL_SECONDS = 6 * 60 * 60
@@ -123,6 +123,17 @@ async def _get_remote_role(app: web.Application, user_id: int) -> tuple[int, str
         app, "GET", f"/internal/panel-role/{int(user_id)}", actor_id="0", actor_role="service"
     )
     if status != 200:
+        try:
+            error_detail = json.loads(body.decode("utf-8", "replace")).get("error", "")
+        except (ValueError, AttributeError):
+            error_detail = body.decode("utf-8", "replace")[:300]
+        logger.error(
+            "Bot admin-role verification failed: HTTP %s from %s/internal/panel-role/%s; response=%s",
+            status,
+            PANEL_BACKEND_URL,
+            user_id,
+            error_detail or "<empty response>",
+        )
         return status, None
     try:
         role = json.loads(body.decode("utf-8")).get("role")
