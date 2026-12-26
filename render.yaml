@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: tsdex-admin-panel
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run_admin_panel.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PANEL_HOST
+        value: 0.0.0.0
+      - key: PANEL_COOKIE_SECURE
+        value: "true"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: PANEL_PUBLIC_URL
+        sync: false
+      - key: PANEL_DISCORD_CLIENT_ID
+        sync: false
+      - key: PANEL_DISCORD_CLIENT_SECRET
+        sync: false
+      - key: PANEL_DISCORD_REDIRECT_URI
+        sync: false
+      - key: PANEL_SESSION_SECRET
+        sync: false
+      - key: PANEL_BACKEND_URL
+        sync: false
+      - key: PANEL_BACKEND_SHARED_SECRET
+        sync: false
+      - key: PANEL_DATABASE_URL
+        sync: false

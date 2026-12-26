@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>TS DEX · Admin</title>
+        <link rel="stylesheet" href="/assets/style.css">
+</head>
+
+<body>
+    <div class="shell">
+        <aside class="side">
+            <div class="brand">
+                <div class="ball">⚽</div>
+                <div>TS DEX <span style="color:var(--accent)">ADMIN</span></div>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open navigation menu"><span class="menu-icon">☰</span><span>Menu</span></button>
+            </div>
+            <div class="navlabel">Management</div>
+            <nav class="nav" id="nav"><button data-page="dashboard" class="active">▦ &nbsp; Dashboard</button><button
+                    data-page="dexes">▣ &nbsp; TSDEX Manager</button><button data-page="templates">▧ &nbsp; Card
+                    Templates</button><button data-page="packs">▤ &nbsp; Pack Manager</button><button data-page="sbcs">◇
+                    &nbsp; SBC Manager</button><button data-page="redeemCodes">🎟 &nbsp; Redeem Codes</button><button data-page="specialEvents">✦ &nbsp; Special Events</button><button
+                    data-page="players">♙ &nbsp; Players & Inventory</button><button data-page="leagues">🏆 &nbsp;
+                    League Manager</button><button data-page="userlogs">♧ &nbsp; User Logs</button><button
+                    data-page="audit">≡ &nbsp; Admin Logs</button><button data-page="settings">⚙ &nbsp; Bot
+                    Settings</button><button data-page="access">♙ &nbsp; Admin Access</button></nav>
+            <div class="sidefoot">Remote TS DEX control panel<br><span id="roleLabel">Authenticated</span></div>
+        </aside>
+        <main class="main">
+            <header class="top">
+                <div>
+                    <div class="crumb">TS DEX / <span id="crumb">Dashboard</span></div>
+                    <div class="heading" id="pageTitle">Dashboard</div>
+                    <div class="sub" id="pageSubtitle">Live bot data and management tools.</div>
+                </div>
+                <div class="who"><span class="dot"></span><span id="whoText">Authorized admin</span><button
+                        class="ghost" onclick="location.href='/logout'">Log out</button></div>
+            </header>
+            <div id="content">
+                <div class="empty">Loading dashboard…</div>
+            </div>
+        </main>
+    </div>
+    <div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()">
+        <div class="modal">
+            <div class="modalhead">
+                <div>
+                    <h2 id="modalTitle">Edit item</h2>
+                    <p class="sub" id="modalHint">Fill in the fields below.</p>
+                </div><button class="ghost" type="button" onclick="closeModal()">✕</button>
+            </div>
+            <form id="editorForm" onsubmit="saveEditor(event)">
+                <div id="formFields" class="formfields"></div>
+                <div class="modalfoot"><button type="button" onclick="closeModal()">Cancel</button><button
+                        class="primary" type="submit">Save changes</button></div>
+            </form>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="change-dock" id="changeDock" style="display:none">
+        <div class="change-dock-main">
+            <div class="change-dock-title"><span id="pendingCount">0</span> pending change(s) · Not live yet</div>
+            <div class="change-dock-list" id="pendingList"></div>
+            <div class="formhelp" id="pendingExpiry">Draft changes stay here for 6 hours after the latest edit,
+                including after refresh or closing this tab.</div>
+        </div>
+        <div class="change-dock-actions"><button type="button" class="danger"
+                onclick="discardPendingChanges()">Discard</button><button type="button" class="primary"
+                onclick="releasePendingChanges()">Release changes</button></div>
+    </div>
+        <script src="/assets/script.js" defer></script>
+</body>
+
+</html>
