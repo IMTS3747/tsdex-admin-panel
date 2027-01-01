@@ -535,6 +535,53 @@
             color: var(--muted);
             font-size: 11px
         }
+        .template-filter-field > input[type="search"] {
+            margin-bottom: 2px
+        }
+
+        .template-filter-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 7px;
+            max-height: 190px;
+            overflow: auto;
+            padding: 9px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #0d172a
+        }
+
+        .template-filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            padding: 7px 9px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #111b30;
+            cursor: pointer
+        }
+
+        .template-filter-option input {
+            flex: 0 0 16px;
+            width: 16px;
+            min-height: 16px;
+            margin: 0
+        }
+
+        .template-filter-option span {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            color: var(--text);
+            font-size: 12px
+        }
+
+        @media(max-width:560px) {
+            .template-filter-list {
+                grid-template-columns: 1fr
+            }
+        }
 
         .formcheck {
             display: flex;
